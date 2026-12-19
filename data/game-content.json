@@ -13,8 +13,60 @@
     "defaultWrongMessages": [
       "Staicy, tenemos que hablar seriamente.",
       "Incorrecto. Piénsatelo un poquito más, anda.",
-      "No me lo puedo creer, boba.",
-      "Yo confiaba en ti, Ste."
+      "No me lo puedo creer.",
+      "Yo confiaba en ti, Ste.",
+      "¿Tú y yo estamos viviendo la misma relación?",
+      "Bueno, voy a hacer como que no he visto nada.",
+      "Ste, concéntrate, que te estás jugando los regalos.",
+      "¿Quieres que llame a tu tia?",
+      "Menos mal que eres guapa.",
+      "Mi decepción es indescriptible.",
+      "Qué poquito me conoces, mi vida.",
+      "¿Estás haciendo el examen con los ojos cerrados?",
+      "No acertamos una, ¿eh?",
+      "El Polo Norte está empezando a sospechar.",
+      "Papá Noel acaba de quitar un regalo del trineo.",
+      "Richi ha abandonado el chat.",
+      "Voy a necesitar unos minutos para procesar esto.",
+      "Y luego dices que tienes buena memoria.",
+      "Ste, estamos quedando fatal.",
+      "Respuesta incorrecta. Besito y vuelve a intentarlo.",
+      "¿Segura que eres mi novia?",
+      "Mi mujer no puede fallar estas cosas.",
+      "Te quiero, pero madre mía.",
+      "No pasa nada. Bueno, sí pasa.",
+      "Se te quiere, aunque cueste.",
+      "Boba nivel legendario.",
+      "Suspensa en Richilogía.",
+      "Me estás dando motivos para hacerte otro examen.",
+      "La siguiente Navidad te regalo un temario.",
+      "¿Necesitas llamar a un amigo?",
+      "Ni con el comodín del público.",
+      "Las preguntas eran de nuestra relación, por si acaso.",
+      "El departamento de regalos está revisando tu caso.",
+      "Estoy reconsiderando lo de la bola de nieve.",
+      "Te voy a poner deberes para vacaciones.",
+      "Casi prefiero que no contestes.",
+      "¿Quién eres y qué has hecho con mi Ste?",
+      "Error 404: memoria de Staicy no encontrada.",
+      "La respuesta era gratis y aun así...",
+      "No sé si reírme o llorar.",
+      "Vamos a respirar y volver a intentarlo.",
+      "Me debes un beso por cada fallo.",
+      "Por suerte, el amor no depende de este examen.",
+      "Te daría una pista, pero tengo principios.",
+      "Menos pedir claras y más estudiar.",
+      "La paciencia de Richi se está agotando.",
+      "Staicy.exe ha dejado de funcionar.",
+      "Después de esto necesito un abrazo.",
+      "Qué difícil es ser tu marido.",
+      "No te rindas, renacuaja.",
+      "Venga, mi amor, usa esas dos neuronas.",
+      "Sigues siendo mi persona favorita, pero qué desastre.",
+      "Te perdono porque es Navidad.",
+      "Voy a fingir que has pulsado sin querer.",
+      "A este paso abrimos los regalos en Reyes.",
+      "Todo el esfuerzo de programar esto para que me falles así."
     ],
     "progressStyle": "subtle-heart-bar",
     "progressCounts": "questions_only",
@@ -88,19 +140,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "En el gimnasio."
+          "label": "En el gimnasio"
         },
         {
           "id": "b",
-          "label": "En el Quédate."
+          "label": "En el Quedate"
         },
         {
           "id": "c",
-          "label": "En el VIPS."
+          "label": "En el VIPS"
         },
         {
           "id": "d",
-          "label": "En una fiesta."
+          "label": "En una fiesta"
         }
       ],
       "correctChoiceIds": [
@@ -130,19 +182,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Richi a Staicy."
+          "label": "Richi a Staicy"
         },
         {
           "id": "b",
-          "label": "Los dos a la vez."
+          "label": "Los dos a la vez"
         },
         {
           "id": "c",
-          "label": "Staicy a Richi."
+          "label": "Staicy a Richi"
         },
         {
           "id": "d",
-          "label": "Surgió por generación espontánea."
+          "label": "Surgió por generación espontánea"
         }
       ],
       "correctChoiceIds": [
@@ -160,19 +212,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "En un pasillo."
+          "label": "En un pasillo"
         },
         {
           "id": "b",
-          "label": "En un chino."
+          "label": "En un chino"
         },
         {
           "id": "c",
-          "label": "En casa de Richi."
+          "label": "En casa de Richi"
         },
         {
           "id": "d",
-          "label": "En un banco."
+          "label": "En un banco"
         }
       ],
       "correctChoiceIds": [
@@ -227,19 +279,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Un jugo de guayaba."
+          "label": "Un jugo de guayaba"
         },
         {
           "id": "b",
-          "label": "Una bolsa de la compra."
+          "label": "Una bolsa de la compra"
         },
         {
           "id": "c",
-          "label": "Una barra de pan."
+          "label": "Una barra de pan"
         },
         {
           "id": "d",
-          "label": "Un peine."
+          "label": "Un peine"
         }
       ],
       "correctChoiceIds": [
@@ -269,19 +321,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Elena Hernández."
+          "label": "Elena Hernández"
         },
         {
           "id": "b",
-          "label": "VIPS."
+          "label": "VIPS"
         },
         {
           "id": "c",
-          "label": "Lola Rey."
+          "label": "Lola Rey"
         },
         {
           "id": "d",
-          "label": "Marypaz."
+          "label": "Marypaz"
         }
       ],
       "correctChoiceIds": [
@@ -331,19 +383,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Stai."
+          "label": "Stai"
         },
         {
           "id": "b",
-          "label": "Ste."
+          "label": "Ste"
         },
         {
           "id": "c",
-          "label": "Tacy."
+          "label": "Tacy"
         },
         {
           "id": "d",
-          "label": "Staicita."
+          "label": "Staicita"
         }
       ],
       "correctChoiceIds": [
@@ -374,19 +426,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "La Tagliatella."
+          "label": "La Tagliatella de Oasiz"
         },
         {
           "id": "b",
-          "label": "VIPS de Suanzes."
+          "label": "VIPS de Suanzes"
         },
         {
           "id": "c",
-          "label": "Ginos."
+          "label": "Ginos de Plaza Grecia"
         },
         {
           "id": "d",
-          "label": "McDonald’s."
+          "label": "McDonald’s"
         }
       ],
       "correctChoiceIds": [
@@ -404,19 +456,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Coca-Cola."
+          "label": "Coca-Cola"
         },
         {
           "id": "b",
-          "label": "Agua con gas."
+          "label": "Agua con gas"
         },
         {
           "id": "c",
-          "label": "Zumo de guayaba."
+          "label": "Zumo de guayaba"
         },
         {
           "id": "d",
-          "label": "Una clara."
+          "label": "Una clara"
         }
       ],
       "correctChoiceIds": [
@@ -446,19 +498,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "C."
+          "label": "C"
         },
         {
           "id": "b",
-          "label": "A2."
+          "label": "A2"
         },
         {
           "id": "c",
-          "label": "B."
+          "label": "B"
         },
         {
           "id": "d",
-          "label": "CAP."
+          "label": "CAP"
         }
       ],
       "correctChoiceIds": [
@@ -476,19 +528,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Cubano."
+          "label": "Cubano"
         },
         {
           "id": "b",
-          "label": "Arroz con atún."
+          "label": "Arroz con atún"
         },
         {
           "id": "c",
-          "label": "Carne picada."
+          "label": "Carne picada"
         },
         {
           "id": "d",
-          "label": "Lasaña."
+          "label": "Lasaña"
         }
       ],
       "correctChoiceIds": [],
@@ -518,19 +570,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Amarillo."
+          "label": "Amarillo"
         },
         {
           "id": "b",
-          "label": "Verde."
+          "label": "Verde"
         },
         {
           "id": "c",
-          "label": "Rojo."
+          "label": "Rojo"
         },
         {
           "id": "d",
-          "label": "Azul."
+          "label": "Azul"
         }
       ],
       "correctChoiceIds": [],
@@ -574,19 +626,19 @@
       "choices": [
         {
           "id": "a",
-          "label": "Una guitarra."
+          "label": "Una guitarra"
         },
         {
           "id": "b",
-          "label": "Un perfume."
+          "label": "Un perfume"
         },
         {
           "id": "c",
-          "label": "Un libro."
+          "label": "Un libro"
         },
         {
           "id": "d",
-          "label": "Una bola de nieve."
+          "label": "Una bola de nieve"
         }
       ],
       "correctChoiceIds": [
