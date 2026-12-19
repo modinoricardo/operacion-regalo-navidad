@@ -1,0 +1,76 @@
+# Prompt maestro — Operación: Regalo de Navidad
+
+Copia este documento como primera instrucción a Codex o Claude Code con la carpeta de este paquete abierta como proyecto. Todo lo que necesitas para el contenido está en `data/` y los diseños están en `assets/` y `referencias/`.
+
+## Tu misión
+
+Construye una aplicación web estática en HTML5, CSS y JavaScript vanilla titulada **Operación: Regalo de Navidad**. Es una historia interactiva que Richi regala a su pareja Staicy en Navidad. Está diseñada exclusivamente para móvil vertical. No es un formulario convencional: debe sentirse como un pequeño videojuego narrativo romántico, en pixel art pastel, con humor y movimiento de los personajes. Debe funcionar desde una URL de GitHub Pages sin servidores, base de datos, API, cuentas ni claves.
+
+No cambies los textos, nombres, preguntas, opciones, respuesta correcta ni orden que se encuentran en `data/game-content.json`. Lee el archivo completo antes de programar. Contiene 37 pasos: bienvenida, reto, tres portadas, 16 pantallas narrativas, 13 preguntas, celebración, regalo y montaje final. El último examen siempre es la petición de noviazgo. No generes historias nuevas para sustituir las que hemos aprobado.
+
+## Entregables del agente
+
+- `index.html`, `styles.css`, `app.js`, y módulos JS si lo consideras conveniente. Puedes añadir `audio.js` y `animations.js`. Mantén `data/game-content.json`, `data/fotos.json`, `assets/` y `referencias/`.
+- Toda la experiencia ejecutable, del primer toque a la foto final. Sin dependencias externas obligatorias, sin backend y sin uso de imágenes genéricas ni enlaces a imágenes externas. Las rutas de recursos deben ser relativas a `index.html` para funcionar tanto en local como en GitHub Pages bajo una subruta.
+- Un `README.md` de uso sencillo: cómo iniciar un servidor web local desde VS/VS Code, cómo añadir y ordenar las fotos reales, dónde cambiar el mensaje final y cómo despliega el usuario el proyecto estático en GitHub Pages. No publiques nada ni uses cuentas o credenciales por tu cuenta.
+- Un pequeño conjunto de pruebas de lógica reproducible y un informe final breve de qué se verificó y qué queda pendiente. Si hay navegador y herramientas de automatización disponibles, prueba tamaños de 320×568, 375×812, 390×844 y 430×932 y el flujo completo. No digas que comprobaste el sonido, las animaciones o el móvil si no pudiste hacerlo.
+
+## Guía visual aprobada
+
+Usa exclusivamente el diseño original de Richi y Staicy de `referencias/personajes-aprobados-caminata.png` y los recursos de `assets/`. Richi: cabello castaño corto, natural, peinado a un lado, ropa lila, bufanda crema. Staicy: piel morena cálida, cabello muy oscuro rizado recogido, ropa rosa pastel, bufanda crema. No rediseñes sus rasgos ni sustituyas por avatares genéricos.
+
+Abre estos archivos de referencia para comprender el diseño que ya aprobamos (son maquetas aisladas, no código de producción):
+
+- `referencias/maqueta-pantallas.html`: estructura visual móvil, botones, examen, error central, confeti. Las preguntas y caras de esta maqueta son provisionales; no uses su contenido en el juego final.
+- `referencias/maqueta-animacion.html`: ciclo de caminata aprobado, con personajes en una capa distinta al fondo. Respeta la sensación del movimiento.
+- `referencias/maqueta-portadas.html`: las tres portadas aprobadas; título y botón integrados sobre el arte vertical.
+
+Paleta: rosa apagado, lavanda, crema, ciruela, azul invernal; luz ámbar acogedora. Tipografía de títulos pixelada y legible, texto narrativo agradable y no microscópico. Si consigues una fuente con licencia válida, intégrala localmente y conserva su licencia; incluye fallback de sistema si no se carga. Los botones tienen contorno pixelado suave, sombra inferior de videojuego y estados táctiles. No añadas un dashboard, badges decorativos o menús innecesarios.
+
+### Pantallas y layout
+
+1. **Bienvenida:** escena completa ocupando toda la pantalla, personajes caminando juntos en el pueblo nevado, degradado inferior para contraste, texto exacto «Bienvenida al juego de Staicy y Richi» y botón «Empezar la aventura». Sin título adicional, marcas ni icono de sonido.
+2. **Examen:** imagen arriba, texto y botón abajo. «¿Estás lista para el examen?», «Si te atreves, dale al botón.», «Me atrevo» y, debajo en pequeño, «Si fallas, vas a quedar muy, muy mal.». La primera pulsación NO cambia de página, texto, fondo ni personajes: solo transforma ese botón en otro más grande que diga «Piénsatelo, boba». La segunda pulsación avanza.
+3. **Portadas:** cada capítulo tiene una pantalla completa 9:16 aproximada, con el WebP vertical aprobado, `CAPÍTULO I/II/III`, el título correspondiente y «Continuar». Coloca títulos y botón sobre el espacio inferior previsto para ello. No alteres el arte aprobado.
+4. **Narración:** cada paso `type=narrative` es una pantalla independiente, no una caja diminuta de texto. Usa sus párrafos en el orden indicado; una escena animada arriba y texto en una zona pastel legible, más botón «Continuar». Divide naturalmente las líneas sin cambiar el contenido. Puede existir una aparición progresiva breve del texto, pero respetar movimiento reducido y permitir tocar para mostrar de inmediato. No mezcles dos pantallas de narración en una y no reveles las respuestas antes de tiempo.
+5. **Preguntas:** escena animada única arriba, pregunta y opciones grandes apiladas debajo, idealmente cuatro botones. La barra de progreso es discreta (corazones en cada extremo y un relleno rosa) y refleja preguntas completadas / 13; no mostrar «3 de 13» ni un contador numérico. No avanzar el progreso al pasar una pantalla de texto ni al fallar. En las pantallas pequeñas permitir desplazamiento vertical natural si el texto no cabe, sin recortar contenido.
+6. **Errores y aciertos:** ver mecánicas especiales más abajo.
+7. **Celebración y final:** ver apartado final.
+
+Usa `100dvh`/`min-height` con fallback, `env(safe-area-inset-*)`, ancho controlado centrado en ordenador, controles táctiles de al menos 44 px y texto legible. Evita scroll horizontal y botones bajo la barra de navegación del teléfono. Usa transiciones pequeñas entre pantallas, no flash. Respetar `prefers-reduced-motion` con menos partículas y sin movimientos rápidos; no eliminar la posibilidad de avanzar. Bloquea dobles clics y temporizadores caducados. No permitas que un gesto en la alerta active accidentalmente un botón que hay debajo.
+
+## Movimiento y recursos
+
+Consulta `data/asset-manifest.json` para encontrar fondos, portadas y secuencias de sprites. Cada pregunta tiene su propio fondo pixelado, separado de los personajes. Superpone los fotogramas transparentes de la animación (`caminata`, `conversacion`, `sentados` y, cuando estén disponibles, `error`, `regalo`). Precarga fotogramas y cambia el frame en intervalos discretos; no deformes ni animes todo el JPG como sustituto del movimiento de personajes. Usa el ciclo real de caminata aprobado, con movimiento de piernas y brazos. No interpoles el cuerpo con blur ni uses una imagen genérica. Alinea todos los frames a la misma base y ajusta tamaño/posición por escena. Para los fondos 3:2, una escena típica ocupa 3:2 arriba; coloca el sprite cerca del suelo con altura del 65–75% del área. Los personajes sentados pueden necesitar algo menos de altura. En la portada inicial, usa fondo cover con encuadre móvil y sprites superpuestos.
+
+Para narraciones podemos reutilizar fondos con encuadres (`framing`) diferentes y diferentes poses, manteniendo la continuidad. Las portadas aprobadas ya incluyen los personajes en la propia ilustración: conserva esa imagen y aplica partículas/luces suaves. Si no existen fotogramas consistentes de estos personajes en esas portadas, deja su animación de personajes como pendiente explícito; no dupliques las figuras encima de la portada. Las animaciones de verdad se verán en las escenas con capas separadas. No inventes aire de movimiento diciendo que animaste personajes cuando solo se mueve el fondo.
+
+Aplica nieve exterior, luces cálidas intermitentes en interiores y corazones puntuales en aciertos. Evita partículas que tapen la cara o las respuestas. No dar pistas visuales literales de una respuesta incorrecta/correcta: por ejemplo, no mostrar la barra de pan, el banco ni la bola de nieve antes de sus preguntas; los fondos incluidos están diseñados sin esos objetos.
+
+## Mecánicas de las preguntas
+
+- Para `mode: single`, al tocar una opción correcta lanza confeti, corazones discretos y una fanfarria corta. Nada de mensajes de acierto bajo las respuestas. Después de ~1.25 s avanza automáticamente al siguiente paso. Se actualiza el progreso una única vez. Para cualquier futura pregunta `mode: multiple`, permitir marcar varias y confirmar; compara el conjunto exacto de IDs correctos. Las 13 actuales usan los modos de datos definidos.
+- Para un fallo normal, superpone una alerta central que oscurezca el fondo, con Richi pixelado de expresión decepcionada y una frase burlona corta, por ejemplo «Staicy, tenemos que hablar seriamente». No añadir mensajes debajo de la pregunta. La alerta se cierra al arrastrarla en cualquier dirección (umbral de unos 65 px, con transición visual). Ofrece la indicación «Desliza para quitar» y una alternativa accesible al gesto mediante pulsación/teclado. Una vez cerrada, permanece en la pregunta y puede volver a intentar sin castigo. El sonido de error es diferente del acierto.
+- **Pregunta 10 `allWrongAdvance`:** las cuatro opciones (Cubano, Arroz con atún, Carne picada, Lasaña) son trampas. Todas disparan exactamente «Incorrecto. Mi comida favorita es la de mi mujer. ❤️». Al cerrar esa alerta, cuenta la pregunta como completada y pasa a la siguiente. No obligues a probar las cuatro ni ofrezcas una respuesta correcta oculta.
+- **Pregunta 11 `allWrongCollect`:** las cuatro opciones (Amarillo, Verde, Rojo, Azul) muestran un error distinto según los textos de `errorMessages`. Registrar opciones únicas probadas; repetir una no incrementa el contador. Tras cerrar el cuarto error distinto, aparece un botón nuevo «Vale, estoy guapísima con todo». Solo al pulsarlo se completa la pregunta y avanza. Ninguna de sus cuatro respuestas es correcta. Conserva los mensajes establecidos.
+- **Pregunta 13 `proposal`:** es la última, con cuatro opciones: Sí ❤️, No, Nunca, ¿Me puedes dejar en paz? El «Sí» permanece fijo. Los tres botones de broma intentan escapar cuando el dedo va a tocarlos; gestiona `pointerdown`/toque y cancela activación accidental. Recolócalos dentro del área de respuestas evitando solaparse con el botón Sí o quedar fuera de pantalla. No muestres una alerta de error para ellos. No registres datos ni respuestas remotamente: se trata de un gag local del juego. Al pulsar Sí, celebración especial y avance a la pantalla de aniversario. Después de «Sí» no quedan preguntas.
+
+## Audio
+
+La música de fondo debe comenzar con la primera interacción real (botón de bienvenida), sin mostrar un control para silenciarla. En móvil no se puede garantizar reproducción antes de un toque ni controlar el volumen físico o el modo silencio del dispositivo. Reanuda el AudioContext si el navegador suspende el audio y el usuario vuelve a interactuar. Mantén volumen moderado, melodía instrumental original de chiptune suave/romántica, sonidos originales breves al tocar botones, equivocarse y acertar; no reproduzcas música comercial ni uses enlaces externos. El paso `n14` inicia un ambiente más emotivo y pausado; transición suave sin superponer pistas indefinidamente. Puedes sintetizar una melodía original mediante Web Audio API o integrar un archivo original con licencia adecuada. No uses voz en off. La app tiene que seguir siendo jugable si el navegador bloquea audio.
+
+## Desenlace
+
+- Al acertar la última petición, confeti y corazones especiales. Pantalla de celebración con texto exacto «¡Por fin tenemos fecha de aniversario!», botón «Continuar», y un ambiente emotivo.
+- Automáticamente al avanzar a `gift`, mostrar alerta central «¡Autorización concedida!» y texto exacto «Enhorabuena. El Polo Norte ha autorizado la apertura de tu regalo.» sobre una escena festiva, con botón «¡Por fin! ♥». Usa el sprite de entrega de regalo si está disponible.
+- Al aceptar la alerta de regalo mostrar montaje de **fotografías reales** de la pareja, sin pixel art, sin filtros, sin fotografías ficticias ni sustitutos de IA. Los paths y orden se definen en `data/fotos.json`, y los archivos reales los agregará Richi a `assets/fotos/`. Mantén fácil editar su orden. Precarga las fotos antes de iniciar el montaje y respeta su proporción con `object-fit: cover` o encuadre consultado por el usuario. Pásalas rápido pero con transiciones suaves, no flashes de alto contraste. La última queda fija 2 segundos antes de mostrar el mensaje superpuesto, de momento «Mi regalo favorito eres tú.» y «Feliz Navidad, boba. Te quiero. ♥». Si aún no hay fotos lista, muestra solamente el mensaje final sobre un fondo suave y una nota de desarrollo en consola; nunca mostrar marcadores de fotos en el juego público. Configuración simple en `data/fotos.json`.
+- Permitir reiniciar voluntariamente tras el final, si cabe sin distraer de la dedicatoria. No mostrar menú de desarrollo ni selector de pantallas en producción.
+
+## Calidad y publicación
+
+- Maneja estado central: paso actual, estado del reto, progreso por ID completado, selección múltiple cuando aplique, alerta activa, respuestas únicas de pregunta 11, fase final, temporizadores. Usa una única función de transición. Cancela listeners/temporizadores antiguos y restablece los estados al reiniciar. No persistir información privada de Staicy en red, ni analítica ni cookies. Opcional: guardar avance local solo si el usuario lo pide; por defecto, recargar comienza de nuevo.
+- Comprueba que los 37 pasos están en el orden de datos; q13 es la última pregunta; no hay preguntas posteriores; el progreso llega al 100% justo con el Sí; Q10 y Q11 completan una sola vez. Comprueba el gesto central de error con touch y mouse, respuesta incorrecta seguida de correcta, Q11 sin contar duplicados, botones evasivos dentro del espacio, y montaje con 0, 1 y varias fotos.
+- Verifica rutas de todos los archivos, cero errores de consola, texto largo sin recortes, botones accesibles en todas las alturas; el foco no sale de la alerta mientras esté abierta. Incluye `prefers-reduced-motion`, navegación por teclado y buena legibilidad.
+- No hagas cambios en el guion ni publiques el repo por cuenta propia. No subas el WhatsApp original ni fotografías utilizadas solo como referencia. Las fotos reales que Richi decida incorporar deben ser las elegidas para el montaje. Explícale que en una URL pública y con un repositorio público, los recursos estáticos podrán ser vistos o descargados por otras personas.
+
+Empieza leyendo y validando los archivos, después implementa el juego completo, luego prueba y corrige. Si hay un recurso que falta o una animación que no puede hacerse fielmente con los materiales, dilo y deja un punto de sustitución claramente documentado en lugar de falsear que está terminada. Los textos y las reglas de las preguntas son definitivos, no los sustituyas por contenido de ejemplo.
