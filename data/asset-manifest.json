@@ -1,0 +1,219 @@
+{
+  "notes": "Todos los fondos y poses son ilustraciones originales en pixel art. Las tres portadas aprobadas contienen personajes ya integrados; animación ambiental por ahora. Los fondos de preguntas son distintos y no contienen personajes. Para los textos narrativos, usar encuadres distintos y ciclos apropiados. Las fotografías reales están pendientes de aportación por Richi.",
+  "scenes": {
+    "01-quedate": {
+      "path": "assets/escenas/01-quedate.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "02-indirectas": {
+      "path": "assets/escenas/02-indirectas.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "03-declaracion": {
+      "path": "assets/escenas/03-declaracion.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "04-encuentro-calle": {
+      "path": "assets/escenas/04-encuentro-calle.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "05-zapateria": {
+      "path": "assets/escenas/05-zapateria.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "06-apodo": {
+      "path": "assets/escenas/06-apodo.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "07-restaurante": {
+      "path": "assets/escenas/07-restaurante.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "08-bebida": {
+      "path": "assets/escenas/08-bebida.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "09-moto": {
+      "path": "assets/escenas/09-moto.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "10-cocina": {
+      "path": "assets/escenas/10-cocina.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "11-ropa": {
+      "path": "assets/escenas/11-ropa.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "12-navidad": {
+      "path": "assets/escenas/12-navidad.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "13-declaracion-final": {
+      "path": "assets/escenas/13-declaracion-final.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "bienvenida-pueblo": {
+      "path": "assets/escenas/bienvenida-pueblo.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "camino-nostalgico": {
+      "path": "assets/escenas/camino-nostalgico.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "snow",
+      "layered": true
+    },
+    "examen": {
+      "path": "assets/escenas/examen.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    },
+    "regalo": {
+      "path": "assets/escenas/regalo.webp",
+      "aspectRatio": "3:2",
+      "particleEffect": "warm-lights",
+      "layered": true
+    }
+  },
+  "covers": [
+    {
+      "chapter": 1,
+      "path": "assets/portadas/capitulo-1.webp",
+      "aspectRatio": "9:16",
+      "layered": false,
+      "animation": "ambient-only"
+    },
+    {
+      "chapter": 2,
+      "path": "assets/portadas/capitulo-2.webp",
+      "aspectRatio": "9:16",
+      "layered": false,
+      "animation": "ambient-only"
+    },
+    {
+      "chapter": 3,
+      "path": "assets/portadas/capitulo-3.webp",
+      "aspectRatio": "9:16",
+      "layered": false,
+      "animation": "ambient-only"
+    }
+  ],
+  "animations": {
+    "caminata": {
+      "frames": [
+        "assets/sprites/caminata/frame-01.webp",
+        "assets/sprites/caminata/frame-02.webp",
+        "assets/sprites/caminata/frame-03.webp",
+        "assets/sprites/caminata/frame-04.webp"
+      ],
+      "frameDurationsMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "placement": {
+        "heightPct": 75,
+        "bottomPct": 7
+      },
+      "notes": "Ciclo aprobado. Mantener el ritmo y la alineación. Las poses cambian brazos y piernas."
+    },
+    "conversacion": {
+      "frames": [
+        "assets/sprites/conversacion/frame-01.webp",
+        "assets/sprites/conversacion/frame-02.webp",
+        "assets/sprites/conversacion/frame-03.webp",
+        "assets/sprites/conversacion/frame-04.webp"
+      ],
+      "frameDurationsMs": [
+        850,
+        550,
+        550,
+        600
+      ],
+      "placement": {
+        "heightPct": 72,
+        "bottomPct": 7
+      },
+      "notes": "Gestos y parpadeos, de pie."
+    },
+    "sentados": {
+      "frames": [
+        "assets/sprites/sentados/frame-01.webp",
+        "assets/sprites/sentados/frame-02.webp",
+        "assets/sprites/sentados/frame-03.webp",
+        "assets/sprites/sentados/frame-04.webp"
+      ],
+      "frameDurationsMs": [
+        950,
+        650,
+        650,
+        750
+      ],
+      "placement": {
+        "heightPct": 64,
+        "bottomPct": 5
+      },
+      "notes": "Ciclo de charla sentados, asiento incluido. Especial para interiores."
+    },
+    "error": {
+      "frames": [
+        "assets/sprites/error/frame-01.webp",
+        "assets/sprites/error/frame-02.webp"
+      ],
+      "frameDurationsMs": [
+        900,
+        550
+      ],
+      "placement": {
+        "heightPct": 100,
+        "bottomPct": 0
+      },
+      "notes": "Richi decepcionado con brazos cruzados y gesto de incredulidad. Usar en ventana central."
+    },
+    "regalo": {
+      "frames": [
+        "assets/sprites/regalo/frame-01.webp",
+        "assets/sprites/regalo/frame-02.webp"
+      ],
+      "frameDurationsMs": [
+        900,
+        1400
+      ],
+      "placement": {
+        "heightPct": 70,
+        "bottomPct": 6
+      },
+      "notes": "Richi con gorro de Papá Noel entrega regalo y Staicy mueve sus manos al recibirlo."
+    }
+  }
+}

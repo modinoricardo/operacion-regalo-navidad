@@ -1,0 +1,681 @@
+{
+  "title": "Operación: Regalo de Navidad",
+  "characters": {
+    "woman": "Staicy",
+    "nickname": "Ste",
+    "man": "Richi"
+  },
+  "settings": {
+    "orientation": "portrait",
+    "questionCount": 13,
+    "correctFeedbackMs": 1250,
+    "wrongAlertDismiss": "swipe-or-accessible-button",
+    "defaultWrongMessages": [
+      "Staicy, tenemos que hablar seriamente.",
+      "Incorrecto. Piénsatelo un poquito más, anda.",
+      "No me lo puedo creer, boba.",
+      "Yo confiaba en ti, Ste."
+    ],
+    "progressStyle": "subtle-heart-bar",
+    "progressCounts": "questions_only",
+    "proposalFinal": true,
+    "musicStartsOnFirstTouch": true,
+    "showMusicToggle": false,
+    "emotionalMusicFrom": "n14",
+    "wrongAlertAnimation": "error"
+  },
+  "steps": [
+    {
+      "id": "welcome",
+      "type": "welcome",
+      "scene": "bienvenida-pueblo",
+      "animation": "caminata",
+      "title": "Bienvenida al juego de Staicy y Richi",
+      "button": "Empezar la aventura"
+    },
+    {
+      "id": "challenge",
+      "type": "challenge",
+      "scene": "examen",
+      "animation": "conversacion",
+      "title": "¿Estás lista para el examen?",
+      "body": "Si te atreves, dale al botón.",
+      "warning": "Si fallas, vas a quedar muy, muy mal.",
+      "button": "Me atrevo",
+      "secondButton": "Piénsatelo anda"
+    },
+    {
+      "id": "chapter-1",
+      "type": "chapter",
+      "chapter": "I",
+      "title": "Cómo empezó todo",
+      "cover": "assets/portadas/capitulo-1.webp",
+      "button": "Continuar"
+    },
+    {
+      "id": "n01",
+      "type": "narrative",
+      "scene": "camino-nostalgico",
+      "animation": "caminata",
+      "framing": "pan-left",
+      "paragraphs": [
+        "Hace mucho, mucho tiempo, en un lugar muy, muy lejano...",
+        "Bueno, en realidad, no tan lejano.",
+        "Dos jóvenes se conocieron sin imaginar que, años después, uno de ellos estaría preparando un videojuego de Navidad para el otro."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n02",
+      "type": "narrative",
+      "scene": "01-quedate",
+      "animation": "sentados",
+      "framing": "close",
+      "paragraphs": [
+        "Todo empezó en un pequeño lugar donde podían escapar de la rutina, jugar a juegos de mesa, conocer gente y pasar buenos momentos.",
+        "Pero bueno, antes de continuar, vamos a comprobar si la señorita tiene memoria."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q01",
+      "type": "question",
+      "questionNumber": 1,
+      "scene": "01-quedate",
+      "animation": "sentados",
+      "mode": "single",
+      "prompt": "¿Dónde nos conocimos?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "En el gimnasio."
+        },
+        {
+          "id": "b",
+          "label": "En el Quédate."
+        },
+        {
+          "id": "c",
+          "label": "En el VIPS."
+        },
+        {
+          "id": "d",
+          "label": "En una fiesta."
+        }
+      ],
+      "correctChoiceIds": [
+        "b"
+      ]
+    },
+    {
+      "id": "n03",
+      "type": "narrative",
+      "scene": "02-indirectas",
+      "animation": "caminata",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Entre juegos, risas y tardes compartidas, aquellos dos jóvenes se fueron conociendo poco a poco.",
+        "Hasta que uno de ellos empezó a sentir que quería algo más y decidió lanzar unas cuantas indirectas..."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q02",
+      "type": "question",
+      "questionNumber": 2,
+      "scene": "02-indirectas",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Quién se declaró a quién?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Richi a Staicy."
+        },
+        {
+          "id": "b",
+          "label": "Los dos a la vez."
+        },
+        {
+          "id": "c",
+          "label": "Staicy a Richi."
+        },
+        {
+          "id": "d",
+          "label": "Surgió por generación espontánea."
+        }
+      ],
+      "correctChoiceIds": [
+        "c"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "question",
+      "questionNumber": 3,
+      "scene": "03-declaracion",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Y dónde ocurrió todo aquello?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "En un pasillo."
+        },
+        {
+          "id": "b",
+          "label": "En un chino."
+        },
+        {
+          "id": "c",
+          "label": "En casa de Richi."
+        },
+        {
+          "id": "d",
+          "label": "En un banco."
+        }
+      ],
+      "correctChoiceIds": [
+        "d"
+      ]
+    },
+    {
+      "id": "n04",
+      "type": "narrative",
+      "scene": "camino-nostalgico",
+      "animation": "conversacion",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Pero, como en todas las historias, la vida tenía otros planes.",
+        "Sus caminos se separaron durante un tiempo, aunque eso no significaba que se hubieran olvidado el uno del otro."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n05",
+      "type": "narrative",
+      "scene": "06-apodo",
+      "animation": "sentados",
+      "framing": "close",
+      "paragraphs": [
+        "Richi seguía pensando en Staicy y, de vez en cuando, aparecía algún mensaje suyo intentando retomar el contacto.",
+        "Un «hola, ¿qué tal?», alguna conversación que no terminaba de arrancar...",
+        "Hasta que sucedió un pequeño incidente que merece formar parte de esta historia."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n06",
+      "type": "narrative",
+      "scene": "04-encuentro-calle",
+      "animation": "caminata",
+      "framing": "pan-left",
+      "paragraphs": [
+        "Un día, Staicy aseguró que se había pasado el día tranquilamente en casa, sin hacer absolutamente nada.",
+        "Curiosamente, Richi se la cruzó por la calle..."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q04",
+      "type": "question",
+      "questionNumber": 4,
+      "scene": "04-encuentro-calle",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Qué llevaba Staicy en la mano cuando Richi la vio?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Un jugo de guayaba."
+        },
+        {
+          "id": "b",
+          "label": "Una bolsa de la compra."
+        },
+        {
+          "id": "c",
+          "label": "Una barra de pan."
+        },
+        {
+          "id": "d",
+          "label": "Un peine."
+        }
+      ],
+      "correctChoiceIds": [
+        "c"
+      ]
+    },
+    {
+      "id": "n07",
+      "type": "narrative",
+      "scene": "05-zapateria",
+      "animation": "caminata",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Dejando a un lado el misterioso incidente del pan, pasó el tiempo y por fin consiguieron retomar el contacto.",
+        "Esta vez, ambos estaban en una etapa diferente de sus vidas."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q05",
+      "type": "question",
+      "questionNumber": 5,
+      "scene": "05-zapateria",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Dónde trabajaba Staicy cuando volvió a hablar con Richi?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Elena Hernández."
+        },
+        {
+          "id": "b",
+          "label": "VIPS."
+        },
+        {
+          "id": "c",
+          "label": "Lola Rey."
+        },
+        {
+          "id": "d",
+          "label": "Marypaz."
+        }
+      ],
+      "correctChoiceIds": [
+        "c"
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "type": "chapter",
+      "chapter": "II",
+      "title": "Nuestra vida juntos",
+      "cover": "assets/portadas/capitulo-2.webp",
+      "button": "Continuar"
+    },
+    {
+      "id": "n08",
+      "type": "narrative",
+      "scene": "07-restaurante",
+      "animation": "sentados",
+      "framing": "close",
+      "paragraphs": [
+        "Después de volver a hablar, llegaron las quedadas.",
+        "Y después de las quedadas, llegaron las risas, la confianza y esa conexión que los dos habían echado de menos."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n09",
+      "type": "narrative",
+      "scene": "bienvenida-pueblo",
+      "animation": "caminata",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Poco a poco, empezaron a pasar cada vez más tiempo juntos.",
+        "Y casi sin darse cuenta, sus vidas empezaron a convertirse en una historia compartida."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q06",
+      "type": "question",
+      "questionNumber": 6,
+      "scene": "06-apodo",
+      "animation": "sentados",
+      "mode": "single",
+      "prompt": "¿Qué apodo le puso Richi a Staicy y terminó utilizando todo el mundo de su entorno?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stai."
+        },
+        {
+          "id": "b",
+          "label": "Ste."
+        },
+        {
+          "id": "c",
+          "label": "Tacy."
+        },
+        {
+          "id": "d",
+          "label": "Staicita."
+        }
+      ],
+      "correctChoiceIds": [
+        "b"
+      ]
+    },
+    {
+      "id": "n10",
+      "type": "narrative",
+      "scene": "07-restaurante",
+      "animation": "sentados",
+      "framing": "pan-left",
+      "paragraphs": [
+        "Toda buena historia de amor tiene sus lugares especiales.",
+        "Algunos tienen París, otros tienen Venecia...",
+        "Y nosotros tenemos un sitio un poquito más humilde."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q07",
+      "type": "question",
+      "questionNumber": 7,
+      "scene": "07-restaurante",
+      "animation": "sentados",
+      "mode": "single",
+      "prompt": "¿A qué restaurante suelen ir más Ste y Richi?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "La Tagliatella."
+        },
+        {
+          "id": "b",
+          "label": "VIPS de Suanzes."
+        },
+        {
+          "id": "c",
+          "label": "Ginos."
+        },
+        {
+          "id": "d",
+          "label": "McDonald’s."
+        }
+      ],
+      "correctChoiceIds": [
+        "b"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "question",
+      "questionNumber": 8,
+      "scene": "08-bebida",
+      "animation": "sentados",
+      "mode": "single",
+      "prompt": "Y una vez sentados a la mesa, ¿qué bebida es más probable que pida Ste?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coca-Cola."
+        },
+        {
+          "id": "b",
+          "label": "Agua con gas."
+        },
+        {
+          "id": "c",
+          "label": "Zumo de guayaba."
+        },
+        {
+          "id": "d",
+          "label": "Una clara."
+        }
+      ],
+      "correctChoiceIds": [
+        "d"
+      ]
+    },
+    {
+      "id": "n11",
+      "type": "narrative",
+      "scene": "09-moto",
+      "animation": "caminata",
+      "framing": "pan-left",
+      "paragraphs": [
+        "Con el tiempo también llegaron nuevos proyectos, nuevos planes y nuevos objetivos.",
+        "Algunos de ellos, sobre dos ruedas..."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q09",
+      "type": "question",
+      "questionNumber": 9,
+      "scene": "09-moto",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Qué carnet de moto quiere sacarse Ste?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "C."
+        },
+        {
+          "id": "b",
+          "label": "A2."
+        },
+        {
+          "id": "c",
+          "label": "B."
+        },
+        {
+          "id": "d",
+          "label": "CAP."
+        }
+      ],
+      "correctChoiceIds": [
+        "b"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "question",
+      "questionNumber": 10,
+      "scene": "10-cocina",
+      "animation": "conversacion",
+      "mode": "allWrongAdvance",
+      "prompt": "¿Cuál es la comida favorita de Richi?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Cubano."
+        },
+        {
+          "id": "b",
+          "label": "Arroz con atún."
+        },
+        {
+          "id": "c",
+          "label": "Carne picada."
+        },
+        {
+          "id": "d",
+          "label": "Lasaña."
+        }
+      ],
+      "correctChoiceIds": [],
+      "errorMessage": "Incorrecto. Mi comida favorita es la de mi mujer. ❤️",
+      "onDismiss": "advance"
+    },
+    {
+      "id": "n12",
+      "type": "narrative",
+      "scene": "11-ropa",
+      "animation": "conversacion",
+      "framing": "close",
+      "paragraphs": [
+        "Ahora viene una pregunta muy importante.",
+        "Piénsatelo bien, porque no toleraré una respuesta equivocada."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q11",
+      "type": "question",
+      "questionNumber": 11,
+      "scene": "11-ropa",
+      "animation": "conversacion",
+      "mode": "allWrongCollect",
+      "prompt": "¿Qué color de ropa le queda mal a Staicy?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Amarillo."
+        },
+        {
+          "id": "b",
+          "label": "Verde."
+        },
+        {
+          "id": "c",
+          "label": "Rojo."
+        },
+        {
+          "id": "d",
+          "label": "Azul."
+        }
+      ],
+      "correctChoiceIds": [],
+      "errorMessages": [
+        "¿Perdona? Mi mujer está guapísima con ese color.",
+        "Incorrecto. Inténtalo otra vez, boba.",
+        "¿Estás cuestionando tu belleza?",
+        "Error del sistema: no se ha encontrado ningún color que le quede mal a Staicy."
+      ],
+      "unlockAfterUnique": 4,
+      "unlockedButton": "Vale, estoy guapísima con todo"
+    },
+    {
+      "id": "chapter-3",
+      "type": "chapter",
+      "chapter": "III",
+      "title": "Una Navidad especial",
+      "cover": "assets/portadas/capitulo-3.webp",
+      "button": "Continuar"
+    },
+    {
+      "id": "n13",
+      "type": "narrative",
+      "scene": "12-navidad",
+      "animation": "conversacion",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Y así, entre días buenos, días no tan buenos, risas, recuerdos y muchísimos momentos juntos, llegamos a estas Navidades.",
+        "Pero antes de abrir los regalos, todavía quedan un par de cosas pendientes..."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q12",
+      "type": "question",
+      "questionNumber": 12,
+      "scene": "12-navidad",
+      "animation": "conversacion",
+      "mode": "single",
+      "prompt": "¿Qué regalo tiene que caer sí o sí estas Navidades?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Una guitarra."
+        },
+        {
+          "id": "b",
+          "label": "Un perfume."
+        },
+        {
+          "id": "c",
+          "label": "Un libro."
+        },
+        {
+          "id": "d",
+          "label": "Una bola de nieve."
+        }
+      ],
+      "correctChoiceIds": [
+        "d"
+      ]
+    },
+    {
+      "id": "n14",
+      "type": "narrative",
+      "scene": "13-declaracion-final",
+      "animation": "caminata",
+      "framing": "pan-left",
+      "paragraphs": [
+        "Ha pasado mucho tiempo desde aquel primer día.",
+        "Hemos vivido muchas cosas, nos hemos alejado, nos hemos vuelto a encontrar y hemos construido algo que significa muchísimo para mí."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n15",
+      "type": "narrative",
+      "scene": "13-declaracion-final",
+      "animation": "conversacion",
+      "framing": "pan-right",
+      "paragraphs": [
+        "Y aunque nuestra relación empezó de una forma no muy natural, hay algo curioso en toda esta historia.",
+        "Nunca hubo un día en el que nos pidiéramos oficialmente ser pareja."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "n16",
+      "type": "narrative",
+      "scene": "13-declaracion-final",
+      "animation": "conversacion",
+      "framing": "close",
+      "paragraphs": [
+        "Siempre hemos sabido lo que somos el uno para el otro.",
+        "Pero creo que ya va siendo hora de hacerte una pregunta que llevo demasiado tiempo sin hacerte."
+      ],
+      "button": "Continuar"
+    },
+    {
+      "id": "q13",
+      "type": "question",
+      "questionNumber": 13,
+      "scene": "13-declaracion-final",
+      "animation": "conversacion",
+      "mode": "proposal",
+      "prompt": "Staicy, ¿quieres ser mi novia?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Sí ❤️"
+        },
+        {
+          "id": "b",
+          "label": "No"
+        }
+      ],
+      "correctChoiceIds": [
+        "a"
+      ],
+      "evadingChoiceIds": [
+        "b"
+      ],
+      "onCorrect": "anniversary"
+    },
+    {
+      "id": "anniversary",
+      "type": "celebration",
+      "scene": "13-declaracion-final",
+      "animation": "conversacion",
+      "title": "¡Por fin tenemos fecha de aniversario!",
+      "button": "Continuar"
+    },
+    {
+      "id": "gift",
+      "type": "gift",
+      "scene": "regalo",
+      "animation": "regalo",
+      "title": "¡Autorización concedida!",
+      "message": "Enhorabuena. El Polo Norte ha autorizado la apertura de tu regalo.",
+      "button": "¡Por fin! ♥"
+    },
+    {
+      "id": "montage",
+      "type": "montage",
+      "config": "data/fotos.json"
+    }
+  ]
+}

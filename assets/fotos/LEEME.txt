@@ -1,0 +1,1 @@
+Añade aquí las fotos reales de Staicy y Richi elegidas por ti. No hay fotos de ejemplo. Edita data/fotos.json para ordenar los nombres. La última foto permanece con el mensaje final.
