@@ -1,0 +1,7 @@
+# Los originales de WhatsApp se conservan solo en este equipo.
+/assets/fotos/*
+!/assets/fotos/LEEME.txt
+!/assets/fotos/optimizadas/
+/assets/fotos/optimizadas/*
+!/assets/fotos/optimizadas/*.webp
+/scripts/node_modules/

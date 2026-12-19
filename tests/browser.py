@@ -5,6 +5,7 @@ import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import quote
 
 from playwright.async_api import async_playwright
 
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = json.loads((ROOT / "data/game-content.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((ROOT / "data/fotos.json").read_text(encoding="utf-8"))
 CAPTURES = os.getenv("CAPTURAS")
-SIZES = [(320, 568, 0), (375, 812, 1), (390, 844, 3), (430, 932, 0)]
+SIZES = [(320, 568, 0), (375, 812, 1), (390, 844, 5), (430, 932, 3)]
 
 
 class Server(ThreadingHTTPServer):
@@ -82,9 +83,15 @@ async def check(browser, url, w, h, count):
     await page.add_init_script(AUDIO if not reduced else
                                "window.AudioContext = window.webkitAudioContext = undefined;")
     # Solo en este contexto. Los colores planos permiten verificar el orden sin fotos reales.
+    final = "assets/fotos/optimizadas/final.webp"
     paths = [f"assets/fotos/test-{i}.svg" for i in range(count)]
-    await page.route("**/data/fotos.json", lambda route: route.fulfill(json={**CONFIG, "photos": paths}))
-    await page.route("**/assets/fotos/test-*.svg", lambda route: route.fulfill(
+    if w in (375, 390):
+        paths[0] = final
+    if count > 1:
+        paths[1] = "assets/fotos/día 1/Árbol #1 50%.PNG"
+    config = {**CONFIG, "photos": paths + paths[:2]}
+    await page.route("**/data/fotos.json", lambda route: route.fulfill(json=config))
+    await page.route("**/assets/fotos/**", lambda route: route.fulfill(
         content_type="image/svg+xml",
         body='<svg xmlns="http://www.w3.org/2000/svg" width="10" height="16">'
              '<rect width="10" height="16" fill="#b9a2c6"/></svg>'))
@@ -303,17 +310,35 @@ async def check(browser, url, w, h, count):
                 await loc("dialog button").tap()
                 continue
             if name == "montage":
-                await loc(".dedication").wait_for()
+                await loc(".dedication").wait_for(timeout=9000)
                 observed = await page.evaluate("shown")
                 assert len(observed) == count + 1, observed
-                assert [src for src, _ in observed[:-1]] == [url + path for path in paths]
+                order = [src for src, _ in observed[:-1]]
+                assert sorted(order) == sorted(url + quote(path) for path in paths)
+                if final in paths:
+                    assert order[-1] == url + final
                 if count:
                     assert observed[-1][1] - observed[-2][1] >= CONFIG["lastPhotoHoldMs"] - 10
                 assert await loc(".photo").count() == min(count, 1)
+                if count:
+                    assert await loc(".photo").get_attribute("src") == order[-1]
                 assert await loc("h1").text_content() == CONFIG["finalMessage"]
                 assert await loc(".dedication p").text_content() == CONFIG["finalSubmessage"]
                 await wait(940)
                 await snap("end")
+                if count >= 3:
+                    for _ in range(3):
+                        replay = await page.evaluate("""async config => {
+                          const { album } = await import('./montage.js');
+                          const {first, next} = await album(config);
+                          const paths = [];
+                          for (let photo = first; photo; photo = await next()) paths.push(photo.src);
+                          return paths;
+                        }""", config)
+                        assert sorted(replay) == sorted(order) and replay != order
+                        if final in paths:
+                            assert replay[-1] == url + final
+                        order = replay
                 if not reduced:
                     assert await page.evaluate("contexts.length === 1 && contexts[0].sources > 100")
                 await loc(".restart").tap()

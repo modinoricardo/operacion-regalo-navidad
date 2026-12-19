@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { mkdirSync, mkdtempDisposableSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { updatePhotos } from '../scripts/actualizar-fotos.mjs';
 import { Game } from '../game.js';
 
 const file = path => new URL('../' + path, import.meta.url);
@@ -56,9 +59,45 @@ test('Todos los fondos, portadas, fotogramas, fuentes y fotos configuradas son l
     check('fonts/' + name.toLowerCase() + '/OFL.txt');
   }
   for (const path of json(steps.at(-1).config).photos) {
-    assert.ok(file(path).href.startsWith(file('assets/fotos/').href));
-    check(path);
+    const url = path.split('/').map(encodeURIComponent).join('/');
+    assert.ok(file(url).href.startsWith(file('assets/fotos/').href));
+    check(url);
   }
+});
+
+test('El generador convierte y deduplica fotos sin tocar originales, tiempos ni dedicatoria', async t => {
+  const tmp = mkdtempDisposableSync(join(tmpdir(), 'navidad-fotos-'));
+  t.after(() => tmp.remove());
+  const folder = join(tmp.path, 'assets', 'fotos');
+  const config = join(tmp.path, 'data', 'fotos.json');
+  mkdirSync(join(folder, 'Viaje'), { recursive: true });
+  mkdirSync(join(tmp.path, 'data'));
+  const original = { ...json('data/fotos.json'), photos: [], finalMessage: '¡Feliz Navidad!' };
+  writeFileSync(config, JSON.stringify(original));
+  for (const name of ['LEEME.txt', '.DS_Store', 'notas.json']) writeFileSync(join(folder, name), '');
+  assert.deepEqual(await updatePhotos(tmp.path), []);
+  const first = readFileSync(file('assets/escenas/01-quedate.webp'));
+  const last = readFileSync(file('assets/escenas/02-indirectas.webp'));
+  const sources = new Map([
+    ['Viaje/Foto #1 50%.webp', first], ['Viaje/Otra.webp', last],
+    ['a.webp', first], ['final.jpg', last], ['inválida.png', Buffer.from('Texto')]
+  ]);
+  for (const [name, bytes] of sources) writeFileSync(join(folder, name), bytes);
+  const photos = await updatePhotos(tmp.path);
+  assert.equal(photos.length, 2);
+  assert.match(photos[0], /^assets\/fotos\/optimizadas\/foto-[0-9a-f]{24}\.webp$/);
+  assert.equal(photos[1], 'assets/fotos/optimizadas/final.webp');
+  for (const path of photos) {
+    assert.equal(readFileSync(join(tmp.path, path)).toString('ascii', 8, 12), 'WEBP');
+  }
+  assert.deepEqual(await updatePhotos(tmp.path), photos);
+  assert.deepEqual(JSON.parse(readFileSync(config, 'utf8')), { ...original, photos });
+  for (const [name, bytes] of sources) {
+    assert.deepEqual(readFileSync(join(folder, name)), bytes);
+    unlinkSync(join(folder, name));
+  }
+  assert.deepEqual(await updatePhotos(tmp.path), []);
+  assert.deepEqual(JSON.parse(readFileSync(config, 'utf8')), original);
 });
 
 function at(id) {

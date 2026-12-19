@@ -1,1 +1,8 @@
-Añade aquí las fotos reales de Staicy y Richi elegidas por ti. No hay fotos de ejemplo. Edita data/fotos.json para ordenar los nombres. La última foto permanece con el mensaje final.
+Guarda aquí los originales, con sus subcarpetas. Llama final.jpg a la foto del cierre.
+El generador excluye duplicados y crea copias WebP en optimizadas/. Reserva esa carpeta
+para el script. Las fotos se mezclan en cada partida y final.webp queda con la dedicatoria.
+
+Desde la carpeta del proyecto, ejecuta node scripts/actualizar-fotos.mjs
+Para detectar los cambios automáticamente, usa node scripts/actualizar-fotos.mjs --watch
+En un equipo nuevo instala primero el conversor con npm ci --prefix scripts
+Conserva las fotos originales en tu ordenador cuando prepares la web.
