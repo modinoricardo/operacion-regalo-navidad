@@ -196,10 +196,10 @@
     "assets/fotos/optimizadas/foto-02046650e0964ec4f2ad7c47.webp",
     "assets/fotos/optimizadas/foto-cb899445ce38b77d09a3dfaf.webp"
   ],
-  "burstMs": 240,
-  "burstFadeMs": 90,
+  "burstMs": 140,
+  "burstFadeMs": 65,
   "highlightHoldMs": 2000,
-  "reducedFrameMs": 650,
+  "reducedFrameMs": 350,
   "excludedPhotos": [
     "assets/fotos/optimizadas/foto-b5ac9cc3d0c623d7501fbb68.webp"
   ]
