@@ -101,10 +101,13 @@ export async function updatePhotos(base = root, cache = new Map()) {
   const file = join(base, 'data', 'fotos.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));
   const photos = [];
+  const excluded = new Set(config.excludedPhotos ?? []);
+  const generated = new Set();
   mkdirSync(join(base, outputDir), { recursive: true });
   for (const { path, webp } of outputs.values()) {
     writeChanged(join(base, path), webp);
-    if (path !== last) photos.push(path);
+    generated.add(path);
+    if (path !== last && !excluded.has(path)) photos.push(path);
   }
   // Mantener la secuencia editorial al regenerar. Añadir nuevas fotos antes del cierre.
   const available = new Set(photos);
@@ -120,10 +123,10 @@ export async function updatePhotos(base = root, cache = new Map()) {
   // Solo retirar derivados obsoletos que el propio generador había incluido.
   for (const path of previous) {
     if (!/^assets\/fotos\/optimizadas\/(?:foto-[a-f0-9]{24}|final)\.webp$/.test(path)) continue;
-    if (!photos.includes(path) && existsSync(join(base, path))) unlinkSync(join(base, path));
+    if (!generated.has(path) && existsSync(join(base, path))) unlinkSync(join(base, path));
   }
   console.log(`${inputs.length} archivos candidatos, ${photos.length} fotos, ${invalid} ilegibles, ` +
-    `${inputs.length - invalid - photos.length} duplicados. ` +
+    `${inputs.length - invalid - generated.size} duplicados, ${generated.size - photos.length} excluidas. ` +
     (last ? 'Cierre con final.jpg.' : 'Sin final.jpg.'));
   return photos;
 }

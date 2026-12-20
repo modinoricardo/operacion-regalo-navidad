@@ -173,7 +173,6 @@
     "assets/fotos/optimizadas/foto-2e19d4e326afa717dc6a5ac0.webp",
     "assets/fotos/optimizadas/foto-80c7df1676b48b1a02f3c9c6.webp",
     "assets/fotos/optimizadas/foto-cfc50c987a8bd98130859f5c.webp",
-    "assets/fotos/optimizadas/foto-b5ac9cc3d0c623d7501fbb68.webp",
     "assets/fotos/optimizadas/foto-4e113c0a6ad030a3e9aa3d9e.webp",
     "assets/fotos/optimizadas/foto-95b7e502e22cda95bfedd228.webp",
     "assets/fotos/optimizadas/foto-2cbc88be84f82159dff2f5c1.webp",
@@ -195,11 +194,13 @@
     "assets/fotos/optimizadas/foto-db06871fd9067733260655ec.webp",
     "assets/fotos/optimizadas/foto-0b85cd325c517837ebec4b45.webp",
     "assets/fotos/optimizadas/foto-02046650e0964ec4f2ad7c47.webp",
-    "assets/fotos/optimizadas/foto-cb899445ce38b77d09a3dfaf.webp",
-    "assets/fotos/optimizadas/foto-b5ac9cc3d0c623d7501fbb68.webp"
+    "assets/fotos/optimizadas/foto-cb899445ce38b77d09a3dfaf.webp"
   ],
   "burstMs": 240,
   "burstFadeMs": 90,
   "highlightHoldMs": 2000,
-  "reducedFrameMs": 650
+  "reducedFrameMs": 650,
+  "excludedPhotos": [
+    "assets/fotos/optimizadas/foto-b5ac9cc3d0c623d7501fbb68.webp"
+  ]
 }
