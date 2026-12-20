@@ -44,7 +44,7 @@ Con el servidor local abierto, visita [la vista previa del montaje](http://127.0
 
 La versión de *Sing 2* de «I Still Haven’t Found What I’m Looking For» es la de Scarlett Johansson y Bono. Para incorporarla a la web, pide autorización para sincronizar la composición y para usar esa grabación concreta. Si se trata del audio exacto de la escena, identifica ese fragmento en la solicitud. [Banda sonora oficial](https://www.republicrecords.com/collections/soundtracks/products/various-artists-sing-2-original-motion-picture-soundtrack-2lp) · [Licencias de grabaciones de Universal Music](https://www.universalmusic.com/contact) · [Guía de licencias de composición](https://www.umusicpub.com/nashville/how-to-license-music)
 
-Para probar un archivo local, pon su ruta en `gameMusic.src` dentro de `data/fotos.json`. La pista empieza con «Empezar la aventura» y continúa hasta la dedicatoria. Los MP3 directamente en `assets/` y la carpeta `assets/audio/` quedan excluidos de Git.
+La edición publicada usa el MP3 autorizado que indica `gameMusic.src` en `data/fotos.json`. La pista empieza con «Empezar la aventura» y continúa hasta la dedicatoria. Los MP3 nuevos en `assets/` y la carpeta `assets/audio/` se excluyen por defecto para las pruebas locales.
 
 - `volume` controla el volumen general entre 0 y 1.
 - `pauseBoost` suma volumen durante las pausas y el cierre.

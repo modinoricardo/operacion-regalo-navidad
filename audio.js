@@ -172,9 +172,7 @@ function stopGameTrack() {
 }
 
 function startGameTrack(config) {
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ||
-    globalThis.previewWifi === true;
-  if (!local || !config?.src) return false;
+  if (!config?.src) return false;
   const url = new URL(config.src, document.baseURI);
   if (!url.href.startsWith(new URL('assets/', document.baseURI).href)) return false;
 
