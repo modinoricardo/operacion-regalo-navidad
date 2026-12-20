@@ -19,26 +19,32 @@ La música empieza al pulsar **Empezar la aventura**. La melodía cambia al lleg
 
 ## Añadir las fotos y cambiar el mensaje
 
-1. Guarda las fotos originales en [assets/fotos](assets/fotos/). Puedes conservar las subcarpetas de WhatsApp. Reserva `assets/fotos/optimizadas/` para las copias WebP que crea el script.
-2. Llama **`final.jpg`** a la foto de cierre y guárdala directamente en `assets/fotos/`. Si la misma imagen ya está en otra carpeta, solo aparecerá al final. El resto se baraja en cada partida. La última foto se mantiene dos segundos antes de que aparezca la dedicatoria y queda visible detrás del mensaje.
-3. Usa Node.js 24 actualizado. Sharp ya está instalado en este equipo. En otro ordenador, ejecuta una vez `npm ci --prefix scripts` desde la carpeta del proyecto para instalar el conversor. Ejecuta el generador en el equipo que contiene los originales.
+1. Los originales se conservan en `assets/fotos/originales.zip`. El generador los lee directamente, sin descomprimirlos en disco. Puedes añadir fotos dentro del ZIP o directamente en [assets/fotos](assets/fotos/). Reserva `assets/fotos/optimizadas/` para las copias WebP del juego.
+2. El cierre usa **`final.jpg`** del ZIP. Si quieres cambiarlo, coloca otra foto con ese nombre directamente en `assets/fotos/` y tendrá prioridad. Si la misma imagen ya estaba en el álbum, solo aparecerá al final. La última foto se mantiene dos segundos antes de que aparezca la dedicatoria y queda visible detrás del mensaje.
+3. Usa Node.js 24 actualizado. Las dependencias ya están instaladas en este equipo. En otro ordenador, ejecuta una vez `npm ci --prefix scripts` desde la carpeta del proyecto. Ejecuta el generador solo en el equipo que contiene los originales.
 
    ```powershell
    node scripts/actualizar-fotos.mjs
    ```
 
    Si vas a añadir, renombrar o quitar varias fotos, usa `node scripts/actualizar-fotos.mjs --watch`. Mientras la terminal esté abierta, la lista se actualizará automáticamente. Pulsa **Ctrl+C** para terminar.
-4. Recarga el juego. Sin `final.jpg`, la dedicatoria aparece sobre la última foto de la mezcla. Si no hay fotos disponibles, aparece sobre un fondo suave.
+4. Recarga el juego. Si falta `final.jpg`, la dedicatoria aparece sobre la última foto disponible. Si no hay fotos, aparece sobre un fondo suave.
 
 El script conserva los originales. Corrige la orientación de las copias, mantiene la proporción y limita el lado mayor a 1280 píxeles sin ampliar fotos pequeñas. Genera WebP de calidad 78 sin metadatos personales. Descarta archivos ilegibles, copias idénticas y fotos que producen el mismo WebP. Actualiza la lista `photos` de [data/fotos.json](data/fotos.json) y retira los derivados que ya no se usan. El archivo `final.webp` procede de `final.jpg`. Para personalizar la dedicatoria puedes cambiar `finalMessage` y `finalSubmessage` en el JSON.
 
-Los tiempos se expresan en milisegundos. `frameDurationMs` controla el paso entre fotos, `transitionMs` el fundido, `lastPhotoHoldMs` la pausa final y `messageFadeMs` la aparición del mensaje. Con movimiento reducido se ralentiza el montaje. El móvil precarga las próximas fotos por adelantado y omite las que no pueda abrir.
+### Ajustar y probar el montaje
+
+Edita [data/fotos.json](data/fotos.json). `photos` define el orden de reproducción de arriba abajo. `highlights` contiene las rutas de las fotos que hacen una pausa. Copia las rutas desde `photos` para añadir o quitar pausas. El generador conserva el orden existente y añade las fotos nuevas antes del cierre.
+
+Todos los tiempos están en milisegundos. Ajusta `burstMs` para cambiar la velocidad de la ráfaga y `burstFadeMs` para su fundido. `highlightHoldMs` controla cuánto dura cada pausa. `lastPhotoHoldMs` y `messageFadeMs` controlan el cierre. Con movimiento reducido, `reducedFrameMs` fija el intervalo mínimo y las fotos cambian sin zoom ni fundido.
+
+Con el servidor local abierto, visita [la vista previa del montaje](http://127.0.0.1:8000/?vista=final) y pulsa **Probar el montaje**. El botón inicia la música del desenlace y abre el regalo. Recarga tras editar el JSON. El atajo está disponible en la dirección local del ordenador.
 
 ## Publicación opcional en GitHub Pages
 
 **Privacidad.** Cualquier persona que tenga acceso a una web o repositorio públicos podrá ver o descargar las fotos, el guion y las respuestas. Un enlace poco conocido tampoco protege el contenido. Revisa los archivos antes de subirlos. Excluye el chat original, las fotos usadas solo como referencia y cualquier archivo personal que no quieras compartir.
 
-1. Genera las copias localmente. Para el álbum, incluye **solo `assets/fotos/optimizadas/*.webp` y `data/fotos.json`**. El archivo `.gitignore` excluye los originales nuevos. Si subes archivos manualmente, comprueba que las carpetas de WhatsApp y `final.jpg` se quedan en tu ordenador. Las copias WebP también son fotos privadas. GitHub Pages sirve el resultado estático sin instalar Sharp ni ejecutar el generador.
+1. Genera las copias localmente. Para el álbum, incluye **solo `assets/fotos/optimizadas/*.webp` y `data/fotos.json`**. El archivo `.gitignore` excluye `originales.zip` y los JPEG nuevos. Si subes archivos manualmente, mantenlos en tu ordenador. Las copias WebP también son fotos privadas. GitHub Pages sirve el resultado estático sin instalar Sharp ni ejecutar el generador.
    Si preparas una carpeta separada, copia también `.nojekyll`, `index.html`, `styles.css`, `app.js`, `game.js`, `audio.js`, `scenes.js`, `dialog.js` y `montage.js`. Conserva `data/`, `fonts/` con sus licencias y las carpetas de escenas, portadas y sprites de `assets/`. Puedes dejar en tu ordenador `referencias/`, `scripts/`, `tests/` y los documentos del kit.
 2. Crea tu repositorio en GitHub y sube el contenido de esa carpeta a la raíz de la rama `main`. Comprueba que `index.html` queda en la raíz.
 3. En **Settings → Pages**, elige **Deploy from a branch**, selecciona **main** y **/(root)** y guarda los cambios.
@@ -68,4 +74,4 @@ Para el recorrido automático se necesitan Chrome, Python 3 y el paquete de Pyth
 python tests/browser.py
 ```
 
-La prueba levanta un servidor temporal en el propio ordenador y abre el juego bajo `/navidad/`. Recorre los cuatro tamaños, simula tacto, ratón y teclado, comprueba los avisos y el progreso, y prueba el montaje con cero, una, tres y cinco imágenes de color en memoria. Verifica la mezcla sin duplicados, la posición de `final.jpg` y la pausa del cierre. No utiliza las fotos personales ni escribe en `assets/`. Para guardar capturas opcionales define la variable de entorno `CAPTURAS` con una carpeta local antes de ejecutar la prueba.
+La prueba levanta un servidor temporal en el propio ordenador y abre el juego bajo `/navidad/`. Recorre los cuatro tamaños, simula tacto, ratón y teclado, comprueba los avisos y el progreso, y prueba el montaje con cero, una, tres y cinco imágenes de color en memoria. Verifica el orden estable sin duplicados, la posición de `final.webp` y la pausa del cierre. No utiliza las fotos personales ni escribe en `assets/`. Para guardar capturas opcionales define la variable de entorno `CAPTURAS` con una carpeta local antes de ejecutar la prueba.

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, watch, writeFileSync } from 'node:fs';
 import { basename, join, resolve, sep } from 'node:path';
+import AdmZip from 'adm-zip';
 import sharp from 'sharp';
 
 const root = resolve(import.meta.dirname, '..');
@@ -21,6 +22,24 @@ function listPhotos(base, folder = sourceDir) {
   return paths;
 }
 
+// Leer cada JPEG del ZIP en memoria sin extraerlo ni alterar el archivo original.
+function sources(base) {
+  const inputs = listPhotos(base).sort().map(path => ({
+    path, read: () => readFileSync(join(base, path))
+  }));
+  const zipPath = join(base, sourceDir, 'originales.zip');
+  if (existsSync(zipPath)) {
+    const archive = new AdmZip(zipPath);
+    for (const entry of archive.getEntries()) {
+      if (entry.isDirectory || !image.test(entry.entryName)) continue;
+      if (entry.entryName.startsWith('optimizadas/') ||
+          entry.entryName.split('/').some(part => part.startsWith('.'))) continue;
+      inputs.push({ path: sourceDir + '/' + entry.entryName, read: () => entry.getData() });
+    }
+  }
+  return inputs;
+}
+
 function writeChanged(path, data) {
   if (existsSync(path) && readFileSync(path).equals(data)) return;
   const temporary = path + '.' + process.pid + '.tmp';
@@ -29,9 +48,9 @@ function writeChanged(path, data) {
 }
 
 export async function updatePhotos(base = root, cache = new Map()) {
-  const inputs = listPhotos(base).sort();
-  const closing = inputs.find(path => path === sourceDir + '/final.jpg') ??
-    inputs.find(path => basename(path).toLowerCase() === 'final.jpg');
+  const inputs = sources(base);
+  const closing = inputs.find(item => item.path === sourceDir + '/final.jpg') ??
+    inputs.find(item => basename(item.path).toLowerCase() === 'final.jpg');
   // La copia elegida para el cierre prevalece aunque aparezca también en WhatsApp.
   if (closing) inputs.unshift(...inputs.splice(inputs.indexOf(closing), 1));
 
@@ -42,8 +61,8 @@ export async function updatePhotos(base = root, cache = new Map()) {
   async function worker() {
     while (cursor < inputs.length) {
       const index = cursor++;
-      const path = inputs[index];
-      const data = readFileSync(join(base, path));
+      const { path, read } = inputs[index];
+      const data = read();
       const key = digest(data);
       if (seen.has(key)) continue;
       seen.add(key);
@@ -87,7 +106,10 @@ export async function updatePhotos(base = root, cache = new Map()) {
     writeChanged(join(base, path), webp);
     if (path !== last) photos.push(path);
   }
-  photos.sort();
+  // Mantener la secuencia editorial al regenerar. Añadir nuevas fotos antes del cierre.
+  const available = new Set(photos);
+  const ordered = config.photos.filter(path => available.delete(path));
+  photos.splice(0, photos.length, ...ordered, ...[...available].sort());
   if (last) photos.push(last);
   const previous = config.photos;
   if (JSON.stringify(previous) !== JSON.stringify(photos)) {

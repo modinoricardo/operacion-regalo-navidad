@@ -335,7 +335,7 @@ async def check(browser, url, w, h, count):
                           for (let photo = first; photo; photo = await next()) paths.push(photo.src);
                           return paths;
                         }""", config)
-                        assert sorted(replay) == sorted(order) and replay != order
+                        assert replay == order
                         if final in paths:
                             assert replay[-1] == url + final
                         order = replay

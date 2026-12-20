@@ -1,7 +1,6 @@
 import { element, picture, reduced } from './scenes.js';
 
 const finalPhoto = 'assets/fotos/optimizadas/final.webp';
-let previousOrder = [];
 
 function photoOrder(paths) {
   const unique = new Set(paths);
@@ -11,16 +10,6 @@ function photoOrder(paths) {
   unique.delete(original);
   const order = [...unique];
 
-  // Fisher-Yates sobre una copia nueva en cada partida, sin incluir el cierre.
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  if (order.length > 1 && order.length === previousOrder.length &&
-      order.every((path, i) => path === previousOrder[i])) {
-    [order[0], order[1]] = [order[1], order[0]];
-  }
-  previousOrder = order.slice();
   if (closing) order.push(closing);
   return order;
 }
@@ -68,13 +57,13 @@ export async function album(config) {
 
 export function montage(screen, config, images, later, finish) {
   const { frameDurationMs, transitionMs, lastPhotoHoldMs, messageFadeMs } = config;
-  const duration = reduced.matches ? Math.max(1300, frameDurationMs) : frameDurationMs;
-  const fade = Math.min(transitionMs, duration);
-  screen.style.setProperty('--fade', fade + 'ms');
-  screen.style.setProperty('--reveal', (reduced.matches ? 0 : messageFadeMs) + 'ms');
+  const highlights = new Set((config.highlights ?? []).map(path => new URL(path, document.baseURI).href));
+  const burst = config.burstMs ?? frameDurationMs;
+  const pause = config.highlightHoldMs ?? 2000;
 
   function dedicate() {
     const copy = element('div', 'dedication');
+    copy.style.setProperty('--reveal', (reduced.matches ? 0 : messageFadeMs) + 'ms');
     const heading = element('h1', '', config.finalMessage);
     copy.append(heading, element('p', '', config.finalSubmessage),
       element('button', 'restart', 'Volver a jugar'));
@@ -90,17 +79,26 @@ export function montage(screen, config, images, later, finish) {
   }
 
   // La foto anterior permanece opaca mientras aparece la siguiente.
-  async function show(current) {
+  function show(current, next) {
+    const still = reduced.matches;
+    const highlighted = next && highlights.has(current.src);
+    const duration = still ? Math.max(config.reducedFrameMs ?? 650, burst) : burst;
+    const fade = still ? 0 : next && !highlighted
+      ? Math.min(config.burstFadeMs ?? transitionMs, duration) : transitionMs;
     const previous = screen.querySelector('.photo');
+    current.style.setProperty('--fade', fade + 'ms');
+    if (highlighted && !still) {
+      current.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.055)' }],
+        { duration: pause, easing: 'ease-out', fill: 'forwards' });
+    }
     screen.append(current);
     if (previous) later(() => {
       previous.remove();
       previous.removeAttribute('src');
     }, fade);
-    const start = performance.now();
-    const next = await images.next();
-    const delay = next ? duration : fade + lastPhotoHoldMs;
-    later(next ? () => show(next) : dedicate, Math.max(0, delay - (performance.now() - start)));
+    if (!next) return later(dedicate, fade + lastPhotoHoldMs);
+    const following = images.next();
+    later(async () => show(next, await following), highlighted ? pause : duration);
   }
-  show(images.first);
+  images.next().then(next => show(images.first, next));
 }

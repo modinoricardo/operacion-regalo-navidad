@@ -290,6 +290,23 @@ async function start() {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) sound.resume();
   });
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (local && new URLSearchParams(location.search).get('vista') === 'final') {
+    const preview = element('div', 'screen challenge');
+    const panel = element('div', 'panel');
+    const button = action('Probar el montaje');
+    panel.append(button);
+    preview.append(panel);
+    root.replaceChildren(preview);
+    button.addEventListener('click', () => {
+      root.replaceChildren();
+      sound.start();
+      sound.slow();
+      game.index = game.steps.findIndex(step => step.type === 'gift') - 1;
+      transition();
+    }, { once: true });
+    return;
+  }
   transition(true);
 }
 
