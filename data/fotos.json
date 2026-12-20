@@ -186,7 +186,7 @@
   "lastPhotoHoldMs": 2000,
   "messageFadeMs": 900,
   "finalMessage": "Mi regalo favorito eres tú.",
-  "finalSubmessage": "Feliz Navidad, boba. Te quiero. ♥",
+  "finalSubmessage": "Feliz Navidad, Ste. Te quiero. ♥",
   "highlights": [
     "assets/fotos/optimizadas/foto-0526245be00f1b0213b9d164.webp",
     "assets/fotos/optimizadas/foto-83cc6c81a4d4a096eeba2a62.webp",
@@ -200,6 +200,13 @@
   "burstFadeMs": 65,
   "highlightHoldMs": 2000,
   "reducedFrameMs": 350,
+  "gameMusic": {
+    "src": "assets/U2 - I Still Havent Found What Im Looking For (Lyrics).mp3",
+    "volume": 0.16,
+    "pauseBoost": 0.045,
+    "transitionMs": 550,
+    "loopFadeMs": 650
+  },
   "excludedPhotos": [
     "assets/fotos/optimizadas/foto-b5ac9cc3d0c623d7501fbb68.webp"
   ]

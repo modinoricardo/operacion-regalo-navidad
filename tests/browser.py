@@ -89,7 +89,7 @@ async def check(browser, url, w, h, count):
         paths[0] = final
     if count > 1:
         paths[1] = "assets/fotos/día 1/Árbol #1 50%.PNG"
-    config = {**CONFIG, "photos": paths + paths[:2]}
+    config = {**CONFIG, "photos": paths + paths[:2], "gameMusic": None}
     await page.route("**/data/fotos.json", lambda route: route.fulfill(json=config))
     await page.route("**/assets/fotos/**", lambda route: route.fulfill(
         content_type="image/svg+xml",

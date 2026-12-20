@@ -55,13 +55,14 @@ export async function album(config) {
   return { first: await next(), next };
 }
 
-export function montage(screen, config, images, later, finish) {
+export function montage(screen, config, images, later, finish, music = () => {}) {
   const { frameDurationMs, transitionMs, lastPhotoHoldMs, messageFadeMs } = config;
   const highlights = new Set((config.highlights ?? []).map(path => new URL(path, document.baseURI).href));
   const burst = config.burstMs ?? frameDurationMs;
   const pause = config.highlightHoldMs ?? 2000;
 
   function dedicate() {
+    music('final');
     const copy = element('div', 'dedication');
     copy.style.setProperty('--reveal', (reduced.matches ? 0 : messageFadeMs) + 'ms');
     const heading = element('h1', '', config.finalMessage);
@@ -92,6 +93,7 @@ export function montage(screen, config, images, later, finish) {
         { duration: pause, easing: 'ease-out', fill: 'forwards' });
     }
     screen.append(current);
+    music(!next ? 'final' : highlighted ? 'highlight' : 'burst');
     if (previous) later(() => {
       previous.remove();
       previous.removeAttribute('src');

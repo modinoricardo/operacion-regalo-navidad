@@ -211,7 +211,7 @@ function onClick(event) {
   const button = event.target.closest('button');
   if (!button || blocked() || !screen.contains(button)) return;
   if (button.classList.contains('evasive') && event.detail !== 0) return;
-  if (game.step.type === 'welcome') sound.start();
+  if (game.step.type === 'welcome') sound.start(photos.gameMusic);
   if (game.step.type === 'question') return answer(button);
   sound.effect('tap');
   if (game.phase === 'final') {
@@ -260,10 +260,11 @@ function transition(restart = false, images = []) {
   window.scrollTo(0, 0);
   if (step.type === 'gift') gift();
   else if (step.type === 'montage') {
+    sound.memories();
     montage(screen, photos, images, later, heading => {
       game.phase = 'final';
       focus(heading);
-    });
+    }, sound.photo);
   } else {
     focus(screen.querySelector('h1, .story'));
   }
@@ -300,7 +301,7 @@ async function start() {
     root.replaceChildren(preview);
     button.addEventListener('click', () => {
       root.replaceChildren();
-      sound.start();
+      sound.start(photos.gameMusic);
       sound.slow();
       game.index = game.steps.findIndex(step => step.type === 'gift') - 1;
       transition();

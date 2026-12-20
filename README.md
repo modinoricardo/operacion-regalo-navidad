@@ -40,6 +40,19 @@ Todos los tiempos están en milisegundos. Ajusta `burstMs` para cambiar la veloc
 
 Con el servidor local abierto, visita [la vista previa del montaje](http://127.0.0.1:8000/?vista=final) y pulsa **Probar el montaje**. El botón inicia la música del desenlace y abre el regalo. Recarga tras editar el JSON. El atajo está disponible en la dirección local del ordenador.
 
+### Probar una grabación autorizada
+
+La versión de *Sing 2* de «I Still Haven’t Found What I’m Looking For» es la de Scarlett Johansson y Bono. Para incorporarla a la web, pide autorización para sincronizar la composición y para usar esa grabación concreta. Si se trata del audio exacto de la escena, identifica ese fragmento en la solicitud. [Banda sonora oficial](https://www.republicrecords.com/collections/soundtracks/products/various-artists-sing-2-original-motion-picture-soundtrack-2lp) · [Licencias de grabaciones de Universal Music](https://www.universalmusic.com/contact) · [Guía de licencias de composición](https://www.umusicpub.com/nashville/how-to-license-music)
+
+Para probar un archivo local, pon su ruta en `gameMusic.src` dentro de `data/fotos.json`. La pista empieza con «Empezar la aventura» y continúa hasta la dedicatoria. Los MP3 directamente en `assets/` y la carpeta `assets/audio/` quedan excluidos de Git.
+
+- `volume` controla el volumen general entre 0 y 1.
+- `pauseBoost` suma volumen durante las pausas y el cierre.
+- `transitionMs` controla la transición al entrar y salir de cada pausa.
+- `loopFadeMs` controla el fundido de salida y entrada al repetir la pista.
+
+La [vista previa en Wi-Fi](http://192.168.1.131:8001/VS8wP6-tL0v_/) abre el montaje. Añade `?vista=juego` para probar desde la bienvenida. Reinicia el servidor de la vista previa tras cambiar el archivo o la configuración.
+
 ## Publicación opcional en GitHub Pages
 
 **Privacidad.** Cualquier persona que tenga acceso a una web o repositorio públicos podrá ver o descargar las fotos, el guion y las respuestas. Un enlace poco conocido tampoco protege el contenido. Revisa los archivos antes de subirlos. Excluye el chat original, las fotos usadas solo como referencia y cualquier archivo personal que no quieras compartir.

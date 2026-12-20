@@ -5,3 +5,5 @@
 /assets/fotos/optimizadas/*
 !/assets/fotos/optimizadas/*.webp
 /scripts/node_modules/
+/assets/audio/
+/assets/*.mp3
